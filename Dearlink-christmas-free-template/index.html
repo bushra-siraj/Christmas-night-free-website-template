@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Midnight Train to Christmas — DEARLINK</title>
+  <!-- Link Preview (WhatsApp, Instagram DMs, iMessage, X/Twitter) -->
+   <meta name="description" content="Punch your ticket, warm up with hot cocoa, and open the leather journal waiting for you.">
+   <meta property="og:site_name" content="DearLink">
+   <meta property="og:type" content="website">
+   <meta property="og:title" content="You’ve got a ticket on The Midnight Train to Christmas 🚂✨">
+   <meta property="og:description" content="Punch your ticket, warm up with hot cocoa, and open the leather journal waiting for you.">
+   <meta property="og:image" content="https://dearlink-midnight-train-christmas.vercel.app//assets/og-image.jpg">
+   <meta property="og:image:type" content="image/jpeg">
+   <meta property="og:image:width" content="1200">
+   <meta property="og:image:height" content="630">
+   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cinzel:wght@600;700&family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+  <!-- Ambient Snow & Stardust Canvas -->
+  <canvas id="snowCanvas"></canvas>
+  <div class="ambient-vignette"></div>
+
+  <!-- Top Controls (Scene Indicator, Replay Ride, Audio Toggle) -->
+  <header class="top-hud">
+    <div class="scene-pill" id="scenePill">Station 01 • Ticket Booth</div>
+    <div class="hud-right">
+      <button id="replayRideBtn" class="brass-btn icon-btn hidden" title="Replay Train Ride">
+        <span>↻</span>
+        <span>Replay Ride</span>
+      </button>
+      <button id="audioToggle" class="brass-btn icon-btn" aria-label="Toggle Music" title="Toggle Music">
+        <span id="audioIcon">🔇</span>
+        <span class="audio-label" id="audioLabel">Sound Off</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="scroll-journey" id="scrollJourney">
+    <!-- =================================================================== -->
+    <!-- SCENE 1: THE TICKET BOOTH (UNLOCKS SCROLLING WHEN PUNCHED)        -->
+    <!-- =================================================================== -->
+    <section id="scene1" class="scene-section active-section">
+      <div class="station-lamp-glow"></div>
+
+      <div class="ticket-stage">
+        <p class="eyebrow-text">A Midnight Holiday Keepsake</p>
+
+        <div class="vintage-ticket" id="vintageTicket">
+          <div class="ticket-notch left"></div>
+          <div class="ticket-notch right"></div>
+          <div class="punched-star-hole" id="punchedHole" aria-hidden="true">★</div>
+
+          <div class="ticket-inner">
+            <div class="ticket-left">
+              <div class="ticket-header">
+                <span class="ticket-badge">NORTH POLE EXPRESS</span>
+                <span class="ticket-no" id="ticketNo">NO. DEC-25</span>
+              </div>
+
+              <h1 class="ticket-title">The Midnight Train<br /><span>to Christmas</span></h1>
+              <p class="ticket-subtitle" id="ticketSubtitle">One-Way Ticket to Christmas With You</p>
+
+              <div class="ticket-fields">
+                <div class="field-box">
+                  <label>PASSENGER</label>
+                  <div class="field-value passenger-script" id="passengerName">My Favorite Boy</div>
+                </div>
+                <div class="field-row">
+                  <div class="field-box">
+                    <label>DEPARTURE</label>
+                    <div class="field-value mono" id="departureYear">2026</div>
+                  </div>
+                  <div class="field-box">
+                    <label>DESTINATION</label>
+                    <div class="field-value" id="destinationText">Warm Hugs & Snowy Nights</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ticket-divider"></div>
+
+            <div class="ticket-stub">
+              <div class="stub-stamp">ADMIT<br />ONE</div>
+              <div class="stub-barcode"></div>
+              <div class="stub-brand" id="ticketBrand">DEARLINK</div>
+            </div>
+          </div>
+        </div>
+
+        <button id="punchBtn" class="brass-btn primary-cta pulse-glow">
+          <span class="btn-icon">🎟️</span>
+          <span id="punchBtnText">Punch Ticket to Board ♡</span>
+        </button>
+
+        <p class="unlock-hint" id="unlockHint">Punch your ticket to board & unlock the journey ↓</p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCENE 2: ENLARGED HOT COCOA CUP + WINDOW SCENE ONLY                -->
+    <!-- =================================================================== -->
+    <section id="scene2" class="scene-section unlocked-only">
+      <h2 class="scene-heading" id="cocoaSceneHeading">Carriage 02 • Cozy Cocoa For Two</h2>
+
+      <div class="cabin-wall cocoa-cabin">
+        <!-- Train Window Background -->
+        <div class="train-window-frame">
+          <div class="train-window-glass">
+            <canvas id="cocoaWindowCanvas" class="window-scenery-canvas"></canvas>
+            <div class="window-mist"></div>
+            <div class="window-glass-glare"></div>
+          </div>
+          <div class="window-inner-bevel"></div>
+          <div class="fairy-lights">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <p class="cabin-prompt" id="cocoaHintText">
+          Make your cup extra sweet with cream & marshmallows, then scroll ↓
+        </p>
+
+        <!-- Mahogany Table with Enlarged Interactive Cup Only -->
+        <div class="dining-table cocoa-only-table">
+          <div class="table-runner"></div>
+
+          <div class="cocoa-module enlarged-cocoa">
+            <div class="cocoa-station big-mug-station" id="cocoaMug">
+              <div class="steam-container big-steam">
+                <span class="steam s1"></span>
+                <span class="steam s2"></span>
+                <span class="steam s3"></span>
+              </div>
+              <div class="mug-body big-mug">
+                <div class="mug-rim big-rim">
+                  <div class="cocoa-liquid" id="cocoaLiquid">
+                    <div class="whipped-cream-puff" id="whippedCream"></div>
+                    <div class="marshmallows-layer" id="marshmallowsLayer"></div>
+                  </div>
+                </div>
+                <div class="mug-pattern big-pattern">❄ ✦ ❄</div>
+                <div class="mug-handle big-handle"></div>
+              </div>
+              <div class="saucer big-saucer"></div>
+            </div>
+
+            <div class="cocoa-controls big-controls">
+              <button type="button" id="addCreamBtn" class="topping-btn big-topping-btn">
+                🍦 Add Cream
+              </button>
+              <button type="button" id="addMallowBtn" class="topping-btn big-topping-btn">
+                ☁️ Add Marshmallow (<span id="mallowCountText">0/4</span>)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCENE 3: WINDOW CABIN + CENTERED CLOSED JOURNAL + UNLOCK BUTTON     -->
+    <!-- =================================================================== -->
+    <section id="scene3" class="scene-section unlocked-only">
+      <h2 class="scene-heading" id="journalGateHeading">Carriage 03 • Our Love Story</h2>
+
+      <div class="cabin-wall journal-gate-cabin">
+        <!-- Full Background Window Cabin -->
+        <div class="train-window-frame journal-window-bg">
+          <div class="train-window-glass">
+            <canvas id="journalWindowCanvas" class="window-scenery-canvas"></canvas>
+            <div class="window-mist"></div>
+            <div class="window-glass-glare"></div>
+          </div>
+          <div class="window-inner-bevel"></div>
+          <div class="fairy-lights">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- Centered Closed Leather Journal Overlay on Cabin -->
+        <div class="centered-journal-stage">
+          <div class="leather-cover center-leather-cover">
+            <div class="brass-corner tl"></div>
+            <div class="brass-corner tr"></div>
+            <div class="brass-corner bl"></div>
+            <div class="brass-corner br"></div>
+            <div class="leather-strap">
+              <div class="brass-buckle">✦</div>
+            </div>
+            <div class="cover-emboss">
+              <span class="cover-star">★</span>
+              <h2 id="journalCoverTitle">Us in 2026</h2>
+              <p id="journalCoverSubtitle">Moments I Hold Close ♥</p>
+            </div>
+          </div>
+
+          <button type="button" id="unlockJournalBtn" class="brass-btn unlock-journal-btn pulse-glow">
+            <span>🔓</span>
+            <span id="unlockJournalText">Open Our Journal</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCENE 4: OPEN 5-PAGE JOURNAL (STRICTLY HIDDEN UNTIL UNLOCKED)     -->
+    <!-- =================================================================== -->
+    <section id="scene4" class="scene-section journal-locked-hidden" aria-hidden="true">
+      <h2 class="scene-heading">Chapter 04 • Inside the Travel Journal</h2>
+
+      <div class="journal-backdrop">
+        <div class="open-book-wrapper" id="openBookWrapper">
+          <div class="leather-book-outer">
+            <div class="book-spine-shadow"></div>
+
+            <!-- LEFT PAGE: POLAROID + STARS & DECO -->
+            <div class="book-page left-page" id="leftPage">
+              <div class="page-deco top-left">✦ ❄️ ✦</div>
+              <div class="page-deco top-right">★</div>
+
+              <div class="polaroid-frame" id="polaroidFrame">
+                <div class="washi-tape top-tape"></div>
+                <div class="polaroid-photo" id="polaroidPhoto"></div>
+                <div class="polaroid-meta">
+                  <span class="polaroid-date" id="polaroidDate">Chapter I • The Beginning</span>
+                  <p class="polaroid-caption" id="polaroidCaption">The way you look at me ✨</p>
+                </div>
+              </div>
+
+              <div class="page-deco bottom-left" id="pageDoodle">❄️</div>
+              <div class="page-number left-num" id="leftPageNum">Page 01</div>
+            </div>
+
+            <!-- RIGHT PAGE: HANDWRITTEN NOTES -->
+            <div class="book-page right-page" id="rightPage">
+              <div class="page-deco top-right-gold">✧ ⋆ ✦</div>
+              <div class="lined-paper">
+                <h3 class="handwritten-title" id="noteTitle">My Favorite View,</h3>
+                <p class="handwritten-body" id="noteText">
+                  Even in a crowded room or under a quiet lamp...
+                </p>
+                <div class="handwritten-sign" id="closingSign">With warmth & stardust ♥</div>
+              </div>
+
+              <div class="page-number right-num" id="rightPageNum">1 / 5</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Journal Flip Controls -->
+        <div class="journal-controls">
+          <button id="prevPageBtn" class="brass-btn nav-btn" disabled>← Previous</button>
+          <div class="page-dots" id="pageDots"></div>
+          <button id="nextPageBtn" class="brass-btn nav-btn">Next Page →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Watermark Footer (Glowing at End of Page) -->
+<footer class="brand-footer" id="brandFooter">
+  <a id="footerBrandLink" href="https://dearlink.carrd.co" target="_blank" rel="noopener">
+    Made with ♥ on <strong id="footerBrandName">DEARLINK</strong>
+  </a>
+</footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
